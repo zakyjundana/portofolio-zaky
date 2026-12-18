@@ -1457,3 +1457,37 @@ body {
     height: auto;
   }
 }
+
+.work-nav {
+  color: var(--text-primary);
+  font: 500 13px var(--font-mono);
+  text-underline-offset: 5px;
+}
+.work-cta {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--accent);
+  color: #111;
+  padding: 12px 16px;
+  text-decoration: none;
+  margin-top: 12px;
+}
+.work-nav:hover { text-decoration: underline; }
+.form-status, .form-status a { color: var(--text-primary); overflow-wrap: anywhere; }
+@media(max-width:760px) {
+  .header-center { display: none; }
+  .header { padding: 0 14px; }
+  .header-actions { gap: 12px; }
+  .logo-text { font-size: 14px; }
+  .header-actions .work-nav, .theme-btn .mono-label { font-size: 10px; }
+  .theme-btn { padding: 5px; }
+}
+@media(max-width:410px) {
+  .header-logo .mono-label { display:none; }
+  .logo-text { max-width:78px; }
+  .header-actions { gap:8px; }
+}
+@media(min-width:1025px) and (max-height:780px) {
+  .hero-image-wrapper { max-width:min(32vh,280px); margin-bottom:14px; }
+  .slide { overflow-y:auto; justify-content:safe center; }
+}

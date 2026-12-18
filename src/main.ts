@@ -8,7 +8,7 @@ const prevBtn = document.getElementById('prev-slide-btn') as HTMLButtonElement;
 const nextBtn = document.getElementById('next-slide-btn') as HTMLButtonElement;
 const themeToggleBtn = document.getElementById('theme-toggle') as HTMLButtonElement;
 
-const totalSlides = 12;
+const totalSlides = document.querySelectorAll('.slide').length;
 let currentSlide = 1;
 
 // Initialize theme from LocalStorage
@@ -43,7 +43,10 @@ function scrollToSlide(slideIndex: number) {
   
   const targetSlide = document.getElementById(`slide-${slideIndex}`);
   if (targetSlide && slider) {
-    // Scroll snapping container
+    if (window.matchMedia('(max-width: 1024px)').matches) {
+      targetSlide.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
     slider.scrollTo({
       left: targetSlide.offsetLeft,
       behavior: 'smooth'
@@ -75,9 +78,9 @@ function updateIndicators(index: number) {
 
 // Setup IntersectionObserver to detect active slide from scroll position
 const observerOptions = {
-  root: slider,
+  root: window.matchMedia('(max-width: 1024px)').matches ? null : slider,
   rootMargin: '0px',
-  threshold: 0.6 // Slide is active if 60% of it is visible
+  threshold: 0.5
 };
 
 const observer = new IntersectionObserver((entries) => {
@@ -112,6 +115,14 @@ if (nextBtn) {
 // Table of Contents (Index) navigations
 const indexItems = document.querySelectorAll('.index-item');
 indexItems.forEach((item) => {
+  item.setAttribute('role', 'button');
+  item.setAttribute('tabindex', '0');
+  item.addEventListener('keydown', event => {
+    if (event instanceof KeyboardEvent && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      (item as HTMLElement).click();
+    }
+  });
   item.addEventListener('click', () => {
     const targetIndexStr = item.getAttribute('data-target');
     if (targetIndexStr) {
@@ -132,7 +143,7 @@ document.addEventListener('keydown', (e: KeyboardEvent) => {
     return;
   }
 
-  if (e.key === 'ArrowRight' || e.key === 'Space') {
+  if (e.key === 'ArrowRight' || (e.key === ' ' && activeElement === document.body)) {
     e.preventDefault();
     scrollToSlide(currentSlide + 1);
   } else if (e.key === 'ArrowLeft') {
@@ -153,20 +164,10 @@ if (contactForm && formStatus) {
     const emailInput = document.getElementById('form-email') as HTMLInputElement;
     const messageInput = document.getElementById('form-message') as HTMLTextAreaElement;
     
-    // Simulate sending progress
-    formStatus.innerText = 'SENDING MESSAGE...';
-    formStatus.className = 'form-status';
-    
-    setTimeout(() => {
-      // Mock Success validation
-      formStatus.innerText = `THANK YOU, ${nameInput.value.toUpperCase()}! YOUR MESSAGE HAS BEEN SENT.`;
-      formStatus.className = 'form-status success';
-      
-      // Clear inputs
-      nameInput.value = '';
-      emailInput.value = '';
-      messageInput.value = '';
-    }, 1500);
+    const subject = encodeURIComponent('Portfolio inquiry from ' + nameInput.value.trim());
+    const body = encodeURIComponent(messageInput.value + '\n\n' + nameInput.value + '\n' + emailInput.value);
+    formStatus.firstChild!.textContent = 'Press Send in your email app. If it didn’t open, email ';
+    window.location.href = 'mailto:zakyjundana@gmail.com?subject=' + subject + '&body=' + body;
   });
 }
 
