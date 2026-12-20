@@ -763,3 +763,60 @@ dialog::backdrop {
   font-size: clamp(24px, 7vw, 62px);
   margin-right: 46px;
 }
+
+.watch-reel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  font-weight: 650;
+  white-space: nowrap;
+  border-radius: 30px;
+  border: 1px solid var(--muted);
+  padding: 0 16px;
+}
+.watch-reel svg,
+.watch-reel:hover {
+  color: var(--accent);
+}
+.watch-reel span {
+  font: var(--mono);
+  color: var(--muted);
+}
+.watch-reel:hover {
+  border-color: var(--accent);
+}
+@media (max-width: 1050px) {
+  .watch-reel span {
+    display: none;
+  }
+}
+@media (max-width: 940px) {
+  .zone {
+    display: none;
+  }
+  .mast nav {
+    position: static;
+    transform: none;
+    margin: auto;
+  }
+}
+@media (max-width: 640px) {
+  .mast {
+    height: auto;
+    flex-wrap: wrap;
+    padding-block: 10px 0;
+    row-gap: 0;
+  }
+  .mast nav {
+    order: 1;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .watch-reel {
+    font-size: 12px;
+    padding-inline: 12px;
+    gap: 6px;
+  }
+}

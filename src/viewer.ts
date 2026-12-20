@@ -5,7 +5,7 @@ type Slide = {
   title: string;
   detail: string;
   images?: string[];
-  film?: 'roubaix' | 'daon';
+  film?: 'roubaix' | 'daon' | 'reel';
 };
 function project(key: keyof typeof docs, page: number, detail: string): Slide {
   return { title: docs[key].title, detail, images: [`./slides/${key}/${page}.webp`] };
@@ -40,6 +40,7 @@ const work: Slide[] = [
   { title: 'Daon', detail: 'A 3D character poses for a photograph.', film: 'daon' },
   { title: 'Web & apps', detail: 'Selected digital products.' },
 ];
+const reel: Slide[] = [{ title: 'Portfolio reel', detail: 'Zaky Jundana', film: 'reel' }];
 const cv: Slide[] = Array.from({ length: docs.cv.count }, (_, i) => ({
   title: 'Zaky Jundana',
   detail: 'Curriculum vitae',
@@ -122,8 +123,19 @@ function render(n: number) {
     movie.setAttribute('aria-label', slide.title);
     movie.poster = './work/' + slide.film + '.jpg';
     movie.src = './work/' + slide.film + '.mp4';
-    if (slide.film === 'roubaix')
-      movie.innerHTML = '<track kind="captions" srclang="en" label="English" src="./work/roubaix.vtt">';
+    if (slide.film !== 'daon')
+      movie.innerHTML = `<track kind="captions" srclang="en" label="English" src="./work/${slide.film}.vtt">`;
+    if (slide.film === 'reel') {
+      movie.onerror = () => {
+        const fallback = document.createElement('a');
+        fallback.href = movie.src;
+        fallback.textContent = 'Open reel in a new tab ↗';
+        fallback.target = '_blank';
+        fallback.rel = 'noopener';
+        fallback.style.placeSelf = 'center';
+        movie.replaceWith(fallback);
+      };
+    }
     stage.append(movie);
   } else {
     stage.innerHTML = `<div class="product-outro">
@@ -137,10 +149,13 @@ function render(n: number) {
     </div>`;
   }
 }
-function openViewer(isCV: boolean) {
-  sequence = isCV ? cv : work;
+function openViewer(slides: Slide[]) {
+  sequence = slides;
+  const isCV = slides === cv;
+  const isReel = slides === reel;
+  viewer.querySelector<HTMLElement>('.viewer-bar')!.hidden = isReel;
   viewer.classList.toggle('cv', isCV);
-  viewer.querySelector('strong')!.textContent = isCV ? 'CV' : 'Presentation mode';
+  viewer.querySelector('strong')!.textContent = isReel ? 'Portfolio reel' : isCV ? 'CV' : 'Presentation mode';
   download.hidden = !isCV;
   download.href = './' + docs.cv.file;
   picker.hidden = isCV;
@@ -150,10 +165,18 @@ function openViewer(isCV: boolean) {
   progress.setAttribute('aria-label', isCV ? 'CV progress' : 'Presentation progress');
   render(0);
   viewer.showModal();
+  // Only start playback from a visitor's click. Direct links keep the poster.
+  if (isReel && navigator.userActivation?.isActive) {
+    void stage.querySelector('video')?.play().catch(() => {
+      // Native controls remain available if playback is blocked.
+    });
+  }
 }
 function sync() {
   const hash = location.hash;
-  if (hash === '#cv' || hash === '#presentation') openViewer(hash === '#cv');
+  if (hash === '#reel') openViewer(reel);
+  else if (hash === '#cv') openViewer(cv);
+  else if (hash === '#presentation') openViewer(work);
   else if (viewer.open) viewer.close();
 }
 document.querySelectorAll<HTMLAnchorElement>('a[aria-haspopup="dialog"]').forEach((link) => {
@@ -167,7 +190,7 @@ document.querySelectorAll<HTMLAnchorElement>('a[aria-haspopup="dialog"]').forEac
 function dismiss() {
   if (history.state?.viewer) history.back();
   else {
-    const anchor = sequence === cv ? '#about' : '#work';
+    const anchor = sequence === reel ? '#top' : sequence === cv ? '#about' : '#work';
     history.replaceState(null, '', anchor);
     viewer.close();
     document.querySelector(anchor)?.scrollIntoView();
@@ -186,6 +209,7 @@ next.onclick = () => render(index + 1);
 zoom.onclick = () => setZoom(!stage.classList.contains('enlarged'));
 viewer.addEventListener('keydown', (e) => {
   if (
+    sequence.length === 1 ||
     e.target instanceof HTMLSelectElement ||
     e.target instanceof HTMLVideoElement ||
     e.metaKey ||
