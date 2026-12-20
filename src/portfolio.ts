@@ -1,5 +1,6 @@
 import slides from './slides.json';
 import './theme';
+import './viewer';
 const clock = document.querySelector('time')!;
 const formatter = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Asia/Jakarta',
@@ -120,7 +121,7 @@ function move(step: number) {
     card.inert = Math.abs(offset) > 2;
     card.tabIndex = offset === 0 ? 0 : -1;
   });
-  document.querySelector('output')!.innerHTML =
+  document.querySelector('.controls output')!.innerHTML =
     `<span>${pad(current + 1)}</span> / ${pad(count)}<em>${featured[current].name}</em>`;
 }
 move(0);
@@ -186,7 +187,7 @@ views.forEach(
     }),
 );
 
-const dialog = document.querySelector('dialog')!;
+const dialog = document.querySelector<HTMLDialogElement>('.collection-dialog')!;
 document.addEventListener('click', (event) => {
   const link = (event.target as Element).closest('a');
   if (

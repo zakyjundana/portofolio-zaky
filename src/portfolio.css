@@ -202,7 +202,7 @@ summary:hover,
   transform: translateX(-50%);
 }
 .controls button,
-dialog button {
+.collection-dialog button {
   height: 43px;
   width: 43px;
   border-radius: 50%;
@@ -210,7 +210,7 @@ dialog button {
   font: 23px Figtree;
 }
 .controls button:hover,
-dialog button:hover {
+.collection-dialog button:hover {
   background: var(--fg);
   color: var(--bg);
 }
@@ -425,7 +425,7 @@ footer a:last-child {
 body:has(dialog[open]) {
   overflow: hidden;
 }
-dialog {
+.collection-dialog {
   width: min(94%, 820px);
   background: var(--bg);
   color: var(--fg);
@@ -435,11 +435,11 @@ dialog {
 dialog::backdrop {
   background: #000b;
 }
-dialog h2 {
+.collection-dialog h2 {
   font-size: clamp(36px, 6vw, 72px);
   margin-bottom: 24px;
 }
-dialog button {
+.collection-dialog button {
   float: right;
   position: sticky;
   top: 0;

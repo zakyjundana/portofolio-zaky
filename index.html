@@ -57,6 +57,7 @@
         <div class="section-title">
           <h2>Selected work<span>.</span></h2>
           <div class="views">
+            <a href="#presentation" aria-haspopup="dialog" class="present-link">▷ Presentation mode</a>
             <button aria-pressed="true">Grid</button><button aria-pressed="false">List</button>
           </div>
         </div>
@@ -84,8 +85,8 @@
             <dt>2022 — 2025</dt>
             <dd>Associate Art Director, Colibri Communication</dd>
           </dl>
-          <a href="./preview.html?project=cv">View CV ↗</a>
-          <a href="./presentation.html">View presentation ↗</a>
+          <a href="#cv" aria-haspopup="dialog">View CV</a>
+          <a href="#presentation" aria-haspopup="dialog">Presentation mode</a>
         </div>
       </section>
       <section id="contact">
@@ -110,10 +111,32 @@
       ><a href="https://www.linkedin.com/in/muhammad-zaky-jundana-12021196/">LinkedIn ↗</a
       ><a href="#top">Back to top ↑</a>
     </footer>
-    <dialog aria-labelledby="title">
+    <dialog class="collection-dialog" aria-labelledby="title">
       <button aria-label="Close project">×</button>
       <h2 id="title"></h2>
       <div class="contents"></div>
+    </dialog>
+    <dialog id="viewer" aria-labelledby="viewer-title">
+      <div class="viewer-head">
+        <img src="/favicon.svg" alt="" />
+        <strong id="viewer-title"></strong>
+        <a class="download" download hidden>Download CV ↓</a>
+        <button class="dismiss" aria-label="Close viewer" autofocus>×</button>
+      </div>
+      <div class="viewer-stage"></div>
+      <div class="viewer-bar">
+        <div class="viewer-info">
+          <select aria-label="Jump to project"></select>
+          <p class="viewer-description"></p>
+        </div>
+        <div class="viewer-controls">
+          <button class="magnify">Zoom in</button>
+          <button class="back" aria-label="Previous slide">←</button>
+          <output aria-live="polite"></output>
+          <button class="forward" aria-label="Next slide">→</button>
+        </div>
+      </div>
+      <progress aria-label="Presentation progress"></progress>
     </dialog>
   </body>
 </html>
