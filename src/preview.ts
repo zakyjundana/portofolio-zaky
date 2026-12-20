@@ -30,7 +30,7 @@ function showSlides(doc: typeof slides.element) {
     home.lastChild!.textContent = '← All decks';
   }
   original.href = './' + doc.file;
-  original.download = doc.file.split('/').pop()!;
+  original.download = key === 'cv' ? 'Muhammad-Zaky-Jundana-Resume.pdf' : doc.file.split('/').pop()!;
   document.querySelector<HTMLElement>('.tools')!.hidden = false;
   const dir = './slides/' + key + '/';
   const nav = document.querySelector('nav')!;
@@ -55,6 +55,9 @@ function showSlides(doc: typeof slides.element) {
   };
   let page = 1;
   const jump = document.querySelector('form')!;
+  if (doc.count === 1) {
+    for (const control of [prev, next, jump, nav]) control.hidden = true;
+  }
   const field = jump.querySelector('input')!;
   jump.querySelector('span')!.textContent = '/ ' + doc.count;
   field.onfocus = () => field.select();

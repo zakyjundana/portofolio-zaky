@@ -144,6 +144,7 @@ function openViewer(isCV: boolean) {
   download.hidden = !isCV;
   download.href = './' + docs.cv.file;
   picker.hidden = isCV;
+  for (const control of [back, next, counter, progress]) control.hidden = sequence.length === 1;
   picker.replaceChildren(...sequence.map((s, i) => new Option(s.title, String(i))));
   progress.max = sequence.length;
   progress.setAttribute('aria-label', isCV ? 'CV progress' : 'Presentation progress');
