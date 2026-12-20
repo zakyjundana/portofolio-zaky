@@ -64,3 +64,22 @@ body:has(dialog[open]) {overflow:hidden}
   #video{margin-top:36px}
 }
 @media(prefers-reduced-motion:reduce){figure a:hover img{transform:none}}
+
+/* Episode and product indexes */
+.archive {margin:56px 0;border-top:1px solid}
+.archive h3 {margin:36px 0 8px}
+.archive :is(ol,ul) {list-style:none;padding:0;margin:0}
+.archive li {display:flex;align-items:center;gap:24px;padding:18px 0;border-bottom:1px solid #cccac5}
+.archive li div {flex:1}
+.archive li p {color:#514f4b;max-width:64ch;font-size:15px}
+.archive small {margin-right:10px}
+.archive li a {font-weight:bold;padding:8px 0}
+@media(max-width:960px){
+  nav {gap:16px;flex-wrap:wrap}
+  header {flex-wrap:wrap}
+}
+@media(max-width:680px){
+  .archive li {flex-wrap:wrap;gap:4px 22px}
+  .archive li div {flex-basis:100%}
+  nav {gap:8px 14px}
+}
