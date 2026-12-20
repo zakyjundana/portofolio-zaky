@@ -52,8 +52,7 @@ main {
   overflow: auto;
   overscroll-behavior: contain;
 }
-.stage img,
-iframe {
+.stage img {
   height: 100%;
   width: 100%;
   border: none;
@@ -61,9 +60,7 @@ iframe {
   object-fit: contain;
   cursor: zoom-in;
 }
-iframe {
-  cursor: auto;
-}
+
 .stage.zoomed img {
   width: max(150%, 1050px);
   height: auto;
@@ -80,7 +77,6 @@ nav {
   justify-content: safe center;
 }
 .tools button,
-nav a,
 header a {
   display: inline-flex;
   align-items: center;
@@ -102,13 +98,46 @@ header a {
 #next {
   font-size: 22px;
 }
-output {
-  font: var(--mono);
-  min-width: 50px;
-  text-align: center;
+select,
+.jump input {
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid #76766f;
+  border-radius: 5px;
+  font:
+    500 16px Figtree,
+    sans-serif;
+  height: 44px;
 }
+select {
+  padding: 0 10px;
+  cursor: pointer;
+  max-width: 100%;
+}
+.jump {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: var(--mono);
+  white-space: nowrap;
+}
+.jump input {
+  width: 46px;
+  text-align: center;
+  padding: 0;
+}
+output {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+nav img[width] {
+  width: 106px;
+}
+
 .tools button:enabled:hover,
-nav a:hover,
 header a:hover {
   color: var(--accent);
 }
@@ -134,16 +163,6 @@ nav button[aria-current='true'],
 nav button:hover {
   border-color: var(--orange);
 }
-nav a {
-  font-size: 14px;
-  white-space: nowrap;
-  flex: none;
-  margin: 0 6px;
-}
-nav a[aria-current] {
-  color: var(--accent);
-  text-decoration: underline;
-}
 @media (max-width: 670px) {
   header {
     flex-wrap: wrap;
@@ -151,7 +170,8 @@ nav a[aria-current] {
     font-size: 14px;
     padding: 4px 16px 10px;
   }
-  h1 {
+  h1,
+  select {
     order: 3;
     width: 100%;
     text-align: center;
@@ -160,7 +180,7 @@ nav a[aria-current] {
     width: 28px;
   }
   .tools {
-    gap: 6px;
+    gap: 4px;
     padding: 6px 2px;
   }
   .tools button {
@@ -179,7 +199,8 @@ nav a[aria-current] {
     padding: 0 14px;
     flex-wrap: nowrap;
   }
-  h1 {
+  h1,
+  select {
     order: 0;
     width: auto;
     font-size: 16px;
@@ -191,4 +212,22 @@ nav a[aria-current] {
 :fullscreen nav,
 :fullscreen header {
   display: none;
+}
+
+@media (max-width: 360px) {
+  .tools button {
+    padding: 0 4px;
+    font-size: 12px;
+  }
+  .tools {
+    gap: 3px;
+  }
+  .jump {
+    gap: 3px;
+  }
+}
+@media (max-height: 520px) {
+  select {
+    max-width: 38vw;
+  }
 }

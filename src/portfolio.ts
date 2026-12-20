@@ -1,4 +1,4 @@
-import drive from './drive.json';
+import slides from './slides.json';
 import './theme';
 const clock = document.querySelector('time')!;
 const formatter = new Intl.DateTimeFormat('en-GB', {
@@ -78,7 +78,7 @@ const projects = [
     type: 'Art direction',
     img: '',
     href: '#decks',
-    description: 'Browse seven presentations, including Citilink and Citi × OPPO',
+    description: 'Selected slides from seven pitches, including Citilink and Citilink × OPPO',
   },
 ];
 type Project = (typeof projects)[number];
@@ -200,11 +200,18 @@ document.addEventListener('click', (event) => {
   }
   if (!link || !['#decks', '#posters'].includes(link.hash) || event.defaultPrevented) return;
   event.preventDefault();
-  const showDecks = link.hash === '#decks';
-  dialog.querySelector('h2')!.textContent = showDecks ? 'Pitch decks' : 'Pods';
+  displayCollection(link.hash === '#decks');
+});
+function displayCollection(showDecks: boolean) {
+  dialog.classList.toggle('decks', showDecks);
+  dialog.querySelector('h2')!.textContent = showDecks ? 'Pitch highlights' : 'Pods';
   dialog.querySelector('.contents')!.innerHTML = showDecks
-    ? Object.entries(drive)
-        .map(([slug, doc]) => `<a href="./preview.html?project=${slug}">${doc.title} ↗</a>`)
+    ? Object.entries(slides)
+        .filter(([, doc]) => 'pitch' in doc)
+        .map(
+          ([slug, doc]) =>
+            `<a href="./preview.html?project=${slug}"><img src="./slides/${slug}/t1.webp" alt="" width="104" height="59"><span>${doc.title} ↗<small>${doc.count} slides</small></span></a>`,
+        )
         .join('')
     : posters
         .map(
@@ -215,6 +222,13 @@ document.addEventListener('click', (event) => {
   if (dialog.open) return;
   dialog.showModal();
   dialog.scrollTop = 0;
+}
+if (location.hash === '#decks') displayCollection(true);
+dialog.addEventListener('close', () => {
+  if (location.hash === '#decks') {
+    history.replaceState(null, '', '#work');
+    document.getElementById('work')?.scrollIntoView();
+  }
 });
 dialog.querySelector('button')!.onclick = () => dialog.close();
 dialog.addEventListener('click', (e) => {

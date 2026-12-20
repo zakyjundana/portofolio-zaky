@@ -1,31 +1,52 @@
-"""Rebuild web slides from the four local PDFs with Poppler and cwebp."""
-from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
-from subprocess import run
-from tempfile import TemporaryDirectory
+"""Render PDFs listed in src/slides.json. Requires PyMuPDF and Pillow with WebP.
+Run python3 scripts/slides.py [slug ...] to refresh specific decks or all decks.
+"""
+import argparse
 import json
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import pymupdf
+from PIL import Image
 
 root = Path(__file__).resolve().parents[1]
-files = {
-    'element': ('Element Bike', 'bike_geometry_preview.pdf'),
-    'gas': ('Gas Terus Asia', 'gas_terus_asia_branding_manual.pdf'),
-    'uprime': ('U Prime', 'uprime_brand_guidelines.pdf'),
-    'cv': ('Zaky Jundana • CV', 'CV_Zaky_Jundana_Product_Design.pdf'),
-}
-manifest = {}
-for slug, (title, filename) in files.items():
-    out = root / 'public' / 'slides' / slug
+manifest = json.loads((root / 'src/slides.json').read_text())
+
+
+def render(job):
+    slug, start, stop = job
+    item = manifest[slug]
+    out = root / 'public/slides' / slug
     out.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory() as temp:
-        run(['pdftoppm', '-scale-to', '2200', '-png', root / 'public' / filename, Path(temp)/'page'],check=True)
-        pages = sorted(Path(temp).glob('*.png'),key=lambda p:int(p.stem.split('-')[-1]))
-        assert pages
-        def render(item):
-            number, page = item
-            run(['cwebp','-quiet','-q','88','-sharp_yuv',page,'-o',out/f'{number}.webp'],check=True)
-            run(['cwebp','-quiet','-resize','200','0','-q','70',page,'-o',out/f't{number}.webp'],check=True)
-        with ThreadPoolExecutor(max_workers=3) as pool:
-            list(pool.map(render,enumerate(pages,1)))
-        manifest[slug] = dict(title=title,file=filename,count=len(pages))
-        print(title,len(pages))
-(root/'src'/'slides.json').write_text(json.dumps(manifest,indent=2)+'\n')
+    with pymupdf.open(root / 'public' / item['file']) as doc:
+        if len(doc) != item['count']:
+            raise ValueError(f"{slug} has {len(doc)} pages. Update slides.json first.")
+        for i in range(start, stop):
+            page = doc[i]
+            scale = (1920 if item.get('pitch') else 2200) / max(page.rect.width, page.rect.height)
+            pixels = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), alpha=False)
+            image = Image.frombytes('RGB', (pixels.width, pixels.height), pixels.samples)
+            if item.get("pitch") and image.size == (1920, 1081):
+                # Impress exports fractional point widths. Discard the extra raster edge.
+                image = image.crop((0, 0, 1920, 1080))
+            image.save(out / f'{i+1}.webp', quality=86, method=3)
+            image.thumbnail((200, 300), Image.Resampling.LANCZOS)
+            if item.get("pitch") and image.size == (1920, 1081):
+                # Impress exports fractional point widths. Discard the extra raster edge.
+                image = image.crop((0, 0, 1920, 1080))
+            image.save(out / f't{i+1}.webp', quality=72)
+    return slug, stop
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('slugs', nargs='*')
+    slugs = parser.parse_args().slugs or list(manifest)
+    jobs = []
+    for slug in slugs:
+        total = manifest[slug]['count']
+        jobs.extend((slug, i, min(i+8, total)) for i in range(0, total, 8))
+    with ProcessPoolExecutor(max_workers=4) as pool:
+        for slug, stop in pool.map(render, jobs):
+            if stop == manifest[slug]['count']:
+                print(slug, stop, flush=True)

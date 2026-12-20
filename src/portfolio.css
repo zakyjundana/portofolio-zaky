@@ -736,3 +736,30 @@ dialog button {
     height: 66px;
   }
 }
+.decks .contents a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.decks .contents img {
+  width: 100px;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.decks small {
+  display: block;
+  margin-top: 5px;
+}
+@media (max-width: 730px) {
+  .decks .contents {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+.decks h2 {
+  font-size: clamp(24px, 7vw, 62px);
+  margin-right: 46px;
+}

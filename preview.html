@@ -12,13 +12,25 @@
     <header>
       <a class="home" href="./index.html#work"><img src="/favicon.svg" alt="" />← Portfolio</a>
       <h1>Project viewer</h1>
+      <select hidden aria-label="Switch pitch deck"></select>
       <a id="original" hidden>Download PDF ↓</a>
     </header>
     <main>
       <div class="stage"></div>
       <div class="tools" hidden>
         <button id="prev" aria-label="Previous page">←</button>
-        <output aria-live="polite"></output>
+        <form class="jump">
+          <input
+            aria-label="Go to page"
+            type="text"
+            inputmode="numeric"
+            maxlength="3"
+            autocomplete="off"
+            enterkeyhint="go"
+          />
+          <span></span>
+          <output aria-live="polite"></output>
+        </form>
         <button id="next" aria-label="Next page">→</button>
         <button id="zoom">Zoom in</button>
         <button id="full" hidden>Full screen</button>

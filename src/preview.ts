@@ -1,5 +1,4 @@
 import slides from './slides.json';
-import drive from './drive.json';
 
 const params = new URLSearchParams(location.search);
 const key = params.get('project') ?? '';
@@ -17,8 +16,21 @@ function title(name: string) {
 function showSlides(doc: typeof slides.element) {
   title(doc.title);
   if (key === 'cv') home.href = './index.html#about';
+  if ('pitch' in doc) {
+    original.textContent = 'Highlights PDF ↓';
+    document.title = doc.title + ' highlights — Zaky Jundana';
+    const picker = document.querySelector('select')!;
+    for (const [slug, deck] of Object.entries(slides)) {
+      if ('pitch' in deck) picker.add(new Option(deck.title, slug, slug === key, slug === key));
+    }
+    picker.onchange = () => location.assign('./preview.html?project=' + picker.value);
+    picker.hidden = false;
+    document.querySelector('h1')!.hidden = true;
+    home.href = './index.html#decks';
+    home.lastChild!.textContent = '← All decks';
+  }
   original.href = './' + doc.file;
-  original.download = doc.file;
+  original.download = doc.file.split('/').pop()!;
   document.querySelector<HTMLElement>('.tools')!.hidden = false;
   const dir = './slides/' + key + '/';
   const nav = document.querySelector('nav')!;
@@ -42,10 +54,20 @@ function showSlides(doc: typeof slides.element) {
     error.hidden = true;
   };
   let page = 1;
+  const jump = document.querySelector('form')!;
+  const field = jump.querySelector('input')!;
+  jump.querySelector('span')!.textContent = '/ ' + doc.count;
+  field.onfocus = () => field.select();
+  field.onchange = () => go(Number(field.value) || page);
+  jump.onsubmit = (e) => {
+    e.preventDefault();
+    go(Number(field.value) || page);
+    field.blur();
+  };
   const thumbs = Array.from({ length: doc.count }, (_, index) => {
     const thumb = document.createElement('button');
     thumb.setAttribute('aria-label', 'Page ' + (index + 1));
-    thumb.innerHTML = `<img alt="" src="${dir}t${index + 1}.webp">`;
+    thumb.innerHTML = `<img alt="" loading="lazy" ${'pitch' in doc ? 'width="107" height="60"' : ''} src="${dir}t${index + 1}.webp">`;
     thumb.onclick = () => go(index + 1);
     nav.append(thumb);
     return thumb;
@@ -56,11 +78,12 @@ function showSlides(doc: typeof slides.element) {
     stage.scrollTop = stage.scrollLeft = 0;
   }
   function go(n: number) {
-    page = Math.min(doc.count, Math.max(1, n));
+    page = Math.min(doc.count, Math.max(1, Math.trunc(n)));
     magnify(false);
     picture.alt = doc.title + ' — page ' + page + ' of ' + doc.count;
     picture.src = dir + page + '.webp';
-    document.querySelector('output')!.textContent = page + ' / ' + doc.count;
+    field.value = String(page);
+    document.querySelector('output')!.textContent = picture.alt;
     prev.disabled = page === 1;
     next.disabled = page === doc.count;
     thumbs.forEach((el, i) => el.setAttribute('aria-current', String(i + 1 === page)));
@@ -87,6 +110,7 @@ function showSlides(doc: typeof slides.element) {
     () => (full.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'),
   );
   document.addEventListener('keydown', (e) => {
+    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return;
     if (e.ctrlKey || e.altKey || e.metaKey || stage.classList.contains('zoomed')) return;
     const keys: Record<string, number> = {
       ArrowRight: page + 1,
@@ -125,27 +149,6 @@ function showSlides(doc: typeof slides.element) {
 }
 
 if (Object.hasOwn(slides, key)) showSlides(slides[key as keyof typeof slides]);
-else if (Object.hasOwn(drive, key)) {
-  const doc = drive[key as keyof typeof drive];
-  title(doc.title);
-  const base = 'https://drive.google.com/file/d/' + doc.id;
-  original.href = base + '/view';
-  original.textContent = 'Open in Drive ↗';
-  const frame = document.createElement('iframe');
-  frame.title = doc.title;
-  frame.src = base + '/preview';
-  frame.allowFullscreen = true;
-  stage.append(frame);
-  const nav = document.querySelector('nav')!;
-  nav.setAttribute('aria-label', 'Pitch decks');
-  for (const [slug, deck] of Object.entries(drive)) {
-    const link = document.createElement('a');
-    link.href = './preview.html?project=' + slug;
-    link.textContent = deck.title;
-    if (slug === key) link.setAttribute('aria-current', 'page');
-    nav.append(link);
-  }
-  nav.querySelector('[aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
-} else {
+else {
   stage.innerHTML = '<p>Choose a project from the <a href="./index.html#work">portfolio ↗</a></p>';
 }

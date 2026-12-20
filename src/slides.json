@@ -15,8 +15,50 @@
     "count": 14
   },
   "cv": {
-    "title": "Zaky Jundana \u2022 CV",
+    "title": "Zaky Jundana • CV",
     "file": "CV_Zaky_Jundana_Product_Design.pdf",
     "count": 2
+  },
+  "citilink": {
+    "title": "Citilink",
+    "file": "decks/citilink-highlights.pdf",
+    "count": 8,
+    "pitch": true
+  },
+  "oppo": {
+    "title": "Citilink × OPPO",
+    "file": "decks/oppo-highlights.pdf",
+    "count": 7,
+    "pitch": true
+  },
+  "semar": {
+    "title": "Semar Nusantara",
+    "file": "decks/semar-highlights.pdf",
+    "count": 7,
+    "pitch": true
+  },
+  "giv": {
+    "title": "Giv",
+    "file": "decks/giv-highlights.pdf",
+    "count": 7,
+    "pitch": true
+  },
+  "rotfest": {
+    "title": "RotFest",
+    "file": "decks/rotfest-highlights.pdf",
+    "count": 8,
+    "pitch": true
+  },
+  "rayspeed": {
+    "title": "Rayspeed",
+    "file": "decks/rayspeed-highlights.pdf",
+    "count": 7,
+    "pitch": true
+  },
+  "trashie": {
+    "title": "Trashie",
+    "file": "decks/trashie-highlights.pdf",
+    "count": 3,
+    "pitch": true
   }
 }
