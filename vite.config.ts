@@ -12,6 +12,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: './index.html',
+        preview: './preview.html',
+        presentation: './presentation.html',
         work: './work.html',
         ac_admin: './ac-admin.html',
         vibeshot: './vibeshot.html',

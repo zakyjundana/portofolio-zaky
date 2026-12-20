@@ -1,0 +1,2 @@
+# Portfolio
+A dark editorial cover with a wide orange Z, Anton display type, Figtree text and small monospaced captions. Use warm white #f5f3eb, ink #111110 and signal orange #ff531b. The project fan is the main interaction. Keep the surrounding controls quiet and preserve the art’s original colors. The work index uses flat, aligned image pairs or compact rows. Use native scrolling and support keyboard, touch, reduced motion and a light theme. The original presentation is a separate archive.

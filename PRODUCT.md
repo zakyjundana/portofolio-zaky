@@ -1,0 +1,2 @@
+# Zaky Jundana
+An English portfolio for creative clients, studios and hiring teams. Visitors can compare Zaky’s work across art direction, physical and digital products, motion and development, check his experience, download a CV and draft an email. Use only publicly released work. Keep the project documents, original credits and existing deep links accessible. Static HTML, CSS and TypeScript with Vite on GitHub Pages. No contact backend.

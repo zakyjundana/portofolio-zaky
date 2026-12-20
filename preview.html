@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Project viewer — Zaky Jundana</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="./src/preview.css" />
+    <script type="module" src="./src/preview.ts"></script>
+  </head>
+  <body>
+    <header>
+      <a class="home" href="./index.html#work"><img src="/favicon.svg" alt="" />← Portfolio</a>
+      <h1>Project viewer</h1>
+      <a id="original" hidden>Download PDF ↓</a>
+    </header>
+    <main>
+      <div class="stage"></div>
+      <div class="tools" hidden>
+        <button id="prev" aria-label="Previous page">←</button>
+        <output aria-live="polite"></output>
+        <button id="next" aria-label="Next page">→</button>
+        <button id="zoom">Zoom in</button>
+        <button id="full" hidden>Full screen</button>
+      </div>
+      <nav aria-label="Pages"></nav>
+    </main>
+    <noscript>Open the portfolio to view the original project files.</noscript>
+  </body>
+</html>
