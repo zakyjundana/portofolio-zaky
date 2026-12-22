@@ -16,19 +16,55 @@ setInterval(tick, 10000);
 const posters = Array.from({ length: 6 }, (_, i) => './visual_kv_poster_pod' + (i + 1) + '.jpg');
 const projects = [
   {
+    name: 'Make Your Bike Alive',
+    type: 'Motion',
+    img: 'bike',
+    href: './work.html#bike',
+    description: 'Three bicycles, from frame geometry to a moving freehub',
+  },
+  {
+    name: 'Daon',
+    type: 'Motion',
+    img: 'crew',
+    href: './work.html#characters',
+    description: 'Character design and animated office stories',
+  },
+  {
+    name: 'FLUX 01 + 02',
+    type: 'Product',
+    img: './store/complete.webp',
+    href: './work.html#flux',
+    description: '60 Blender icons for finance and AI',
+  },
+  {
+    name: 'Cycling Stories',
+    type: 'Motion',
+    img: 'cycling',
+    href: './work.html#stories',
+    description: 'Ten rider profiles for ABIMANA Cycling',
+  },
+  {
+    name: 'Fieldnote',
+    type: 'Motion',
+    img: 'fieldnote',
+    href: './work.html#fieldnote',
+    description: 'Travel journal concept · UI motion design',
+  },
+  {
+    name: 'SHIFT 01',
+    type: 'Art direction',
+    img: './store/shift.webp',
+    href: './work.html#shift',
+    description: 'Streetwear mockups and a vertical product film',
+  },
+
+  {
     name: '10 Races',
     type: 'Motion',
     img: '06',
     pos: 'right',
     href: './work.html#races',
     description: 'Cycling documentaries and Shorts for ABIMANA Cycling',
-  },
-  {
-    name: 'Daon',
-    type: 'Motion',
-    img: 'daon',
-    href: './work.html#daon',
-    description: '3D character animation',
   },
   {
     name: 'Pods',
@@ -96,7 +132,7 @@ function artwork(p: Project, featured = false) {
 }
 
 const fan = document.querySelector<HTMLElement>('.fan')!;
-const featured = projects.filter((p) => p.img);
+const featured = projects.filter((p) => p.img && !['cycling', 'fieldnote', './store/shift.webp'].includes(p.img));
 const pad = (n: number) => String(n).padStart(2, '0');
 const cards = featured.map((p) => {
   const card = document.createElement('a');

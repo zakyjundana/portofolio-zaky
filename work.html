@@ -27,7 +27,7 @@
         ><img src="/favicon.svg" width="48" height="36" alt=""
       /></a>
       <nav aria-label="Work">
-        <a href="#thumbnails">Thumbnails</a><a href="#video">Videos</a><a href="#races">10 Races</a
+        <a href="#selected">Work</a><a href="#thumbnails">Thumbnails</a><a href="#video">Videos</a><a href="#races">10 Races</a
         ><a href="#products">Products</a><a href="./store.html">Store</a>
       </nav>
       <button class="theme" aria-label="Toggle theme">
@@ -39,10 +39,65 @@
       <a class="contact" href="mailto:zakyjundana@gmail.com?subject=Project%20brief">Email me ↗</a>
     </header>
     <main>
+      <section id="selected">
+        <div class="intro"><h1>Selected work<span>.</span></h1><p>Six projects across 3D, character animation, documentary editing and product design.</p></div>
+        <div class="pair">
+          <article id="bike">
+            <video controls playsinline preload="none" poster="./work/bike.jpg" src="./work/bike.mp4" aria-label="Make Your Bike Alive"><track kind="captions" srclang="id" label="Indonesia" src="./work/bike.vtt"></video>
+            <small>01 / 3D animation · 05:15</small>
+            <h3>Make Your Bike Alive</h3>
+            <p>Three bicycles, built from the frame out. I modeled the bikes in Blender and used Remotion to show how the freehub works. The bearings are illustrative. Narrated in Indonesian with a synthetic version of my voice.</p>
+          </article>
+          <article id="flux">
+            <a href="./store.html"><img src="./store/complete.webp" alt="Explore the FLUX icon collection in the store"></a>
+            <small>02 / Product design · Blender</small>
+            <h3>FLUX 01 + 02</h3>
+            <p>Sixty icons for finance and AI. Rounded edges and chrome tie the sets together, while violet accents pick out the automation tools. Rotate the agent, wallet and chip to see the materials catch the light.</p>
+            <a class="watch" href="./store.html">Try the 360° viewer ↗</a>
+          </article>
+        </div>
+        <div class="verticals">
+          <article id="characters">
+            <small>03 / Character design · Animation</small>
+            <h3>Daon</h3>
+            <p>From a flat sketch to a 3D character, then into two short stories about office life and late-night scrolling.</p>
+            <div class="triptych">
+              <figure><video controls playsinline preload="none" poster="./work/model.jpg" src="./work/model.mp4" aria-label="Daon from 2D to 3D"></video><figcaption>2D to 3D · 00:30</figcaption></figure>
+              <figure><video controls playsinline preload="none" poster="./work/printer.jpg" src="./work/printer.mp4" aria-label="Printer Punya Perasaan"></video><figcaption>Printer Punya Perasaan · 00:18</figcaption></figure>
+              <figure><video controls playsinline preload="none" poster="./work/scroll.jpg" src="./work/scroll.mp4" aria-label="Cuma Satu Video Lagi"></video><figcaption>Cuma Satu Video Lagi · 00:15</figcaption></figure>
+            </div>
+            <a class="watch" href="#daon">Watch Daon’s photo ↓</a>
+          </article>
+          <article id="shift">
+            <small>04 / Apparel · 00:16</small>
+            <h3>SHIFT 01</h3>
+            <p>A quick change of artwork and print texture on a single tee.</p>
+            <video controls playsinline preload="none" poster="./work/shift.jpg" src="./work/shift.mp4" aria-label="SHIFT 01 streetwear mockups"></video>
+            <a class="watch" href="./store.html#shift-pack">View the mockup pack ↗</a>
+          </article>
+        </div>
+        <div class="pair">
+          <article id="stories">
+            <img src="./work/cycling.jpg" loading="lazy" alt="ABIMANA Cycling channel artwork">
+            <small>05 / Documentary editing · YouTube</small>
+            <h3>ABIMANA Cycling Stories</h3>
+            <p>A first Tour victory, a backyard skatepark and the pursuit of Olympic gold. Three starting points for a series of ten rider profiles.</p>
+            <a class="watch" href="https://youtu.be/E9BghE8xJ8s">Tadej Pogačar ↗</a><a class="watch" href="https://youtu.be/ro7TRRbP5wk">Logan Martin ↗</a><a class="watch" href="https://youtu.be/oOK_9LMGijs">Hannah Roberts ↗</a>
+            <details><summary>Seven more rider profiles</summary><a class="watch" href="https://youtu.be/d3rzfqGRHfU">Jonas Vingegaard ↗</a><a class="watch" href="https://youtu.be/hl2U2xoCVvw">Anthony Jeanjean ↗</a><a class="watch" href="https://youtu.be/DFLQsYnjzOA">Miharu Ozawa ↗</a><a class="watch" href="https://youtu.be/nwM1Uz_9nXI">Mathieu van der Poel ↗</a><a class="watch" href="https://youtu.be/1Wa035i6v4I">Wout van Aert ↗</a><a class="watch" href="https://youtu.be/9DyltlxAUPE">Pauline Ferrand-Prévot ↗</a><a class="watch" href="https://youtu.be/SsqRXoKc6f0">Demi Vollering ↗</a></details>
+          </article>
+          <article id="fieldnote">
+            <video controls playsinline preload="none" poster="./work/fieldnote.jpg" src="./work/fieldnote.mp4" aria-label="Fieldnote travel journal"><track kind="captions" srclang="en" label="English" src="./work/fieldnote.vtt"></video>
+            <small>06 / UI motion · Concept · 01:30</small>
+            <h3>Fieldnote</h3>
+            <p>A concept film for a travel journal app. Photos, maps and notes move from the interface onto a printed spread, ending with a custom book cover.</p>
+          </article>
+        </div>
+      </section>
+
       <section id="thumbnails">
         <div class="intro">
           <div>
-            <h1>Thumbnails<span>.</span></h1>
+            <h2>Thumbnails<span>.</span></h2>
           </div>
           <p>The dock is empty. So who’s looking back from the water?</p>
         </div>
@@ -52,7 +107,7 @@
               ><img
                 src="./work/reflection.jpg"
                 alt="An empty dock reflected in a lake with an extra figure below it"
-                fetchpriority="high"
+                loading="lazy"
             /></a>
             <figcaption><strong>The reflection</strong><small>Voxel horror · AI concept</small></figcaption>
           </figure>
@@ -260,6 +315,16 @@
             </div>
             <a href="https://youtu.be/RcDan2gL0yg" aria-label="Tour of Flanders episode">Episode ↗</a>
             <a href="https://youtu.be/Ye3JCiT_Rxo" aria-label="Tour of Flanders Short">Short ↗</a>
+          </li>
+          <li>
+            <div><small>EP06</small> <strong>World Championships</strong></div>
+            <a href="https://youtu.be/kSDykbK9obE" aria-label="World Championships episode">Episode ↗</a>
+            <a href="https://youtu.be/-M-goPY-Slo" aria-label="World Championships Short">Short ↗</a>
+          </li>
+          <li>
+            <div><small>EP07</small> <strong>Tour de Banyuwangi Ijen</strong></div>
+            <a href="https://youtu.be/FQ1mfwsUDR8" aria-label="Tour de Banyuwangi Ijen episode">Episode ↗</a>
+            <a href="https://youtu.be/1n9U9DJEgzY" aria-label="Tour de Banyuwangi Ijen Short">Short ↗</a>
           </li>
         </ol>
       </section>

@@ -387,3 +387,50 @@ summary:hover {
     font-size: 12px;
   }
 }
+
+.pair, .verticals, .triptych {
+  display: grid;
+  gap: 2vw;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.verticals, .triptych {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.triptych {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#characters {grid-column: span 3}
+#selected article {min-width: 0}
+#selected h3 {
+  font-size: clamp(24px, 2.6vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -.045em;
+  margin: 6px 0 12px;
+}
+#selected p {color: var(--muted); max-width: 60ch}
+.pair :is(video,img) {aspect-ratio: 16/9; margin-bottom: 18px}
+.pair img {object-fit: cover}
+.verticals, #thumbnails {
+  margin: 52px 0;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
+}
+.verticals article {display: flex; flex-direction: column}
+.verticals p {margin-bottom: 22px}
+.triptych, #shift video {margin-top: auto}
+.verticals figcaption {font-size: 14px}
+#selected details {margin: 12px 0}
+#shift .watch {margin-top: 31px}
+@media(max-width: 900px) {
+  header nav {gap: 10px; font-size: 13px}
+  .pair, .verticals {grid-template-columns: 1fr; gap: 36px}
+  #characters {grid-column: auto}
+  #shift video {max-width: 360px}
+  #shift .watch {margin-top: 0}
+}
+@media(max-width: 600px) {
+  header nav {flex-wrap: nowrap; gap: 5px; font-size: clamp(10px, 3.25vw, 14px)}
+  .triptych {display: flex; overflow-x: auto; gap: 14px; scroll-snap-type: x mandatory}
+  .triptych figure {flex: 0 0 76%; scroll-snap-align: start}
+  .triptych video {scroll-margin-inline: 0}
+}
