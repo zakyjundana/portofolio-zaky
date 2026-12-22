@@ -15,6 +15,7 @@ export default defineConfig({
         preview: './preview.html',
         presentation: './presentation.html',
         work: './work.html',
+        store: './store.html',
         ac_admin: './ac-admin.html',
         vibeshot: './vibeshot.html',
         crevibehub: './crevibehub.html'
