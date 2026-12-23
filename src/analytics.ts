@@ -6,6 +6,7 @@ type Choice = 'yes' | 'no';
 const ga = window as Window & { dataLayer?: IArguments[]; "ga-disable-G-4SX61GGT8J"?: boolean };
 let active = false;
 let initialized = false;
+let ownsGa = false;
 function tag(..._args: unknown[]) {
   (ga.dataLayer ??= []).push(arguments);
 }
@@ -16,6 +17,10 @@ export function track(name: string, item: string, action: string) {
 
 function enable() {
   if (active) return;
+  if (!document.cookie.split(';').some(c => c.trim().startsWith('_ga='))) {
+    try { localStorage.setItem(preference + ':own-ga', 'yes'); } catch { /* Session only */ }
+    ownsGa = true;
+  }
   active = true;
   ga[`ga-disable-${id}`] = false;
   if (initialized) return;
@@ -131,10 +136,22 @@ function init() {
     else if (active) {
       active = false;
       ga[`ga-disable-${id}`] = true;
-      for (const pair of document.cookie.split(';')) {
-        const key = pair.trim().split('=')[0];
-        if (key.startsWith('zaky_ga')) document.cookie = key + '=;Max-Age=0;Path=' + base;
+      const keys = document.cookie.split(';').map(pair => pair.trim().split('=')[0]);
+      const stream = '_ga_' + id.slice(2);
+      try {
+        ownsGa ||= localStorage.getItem(preference + ':own-ga') === 'yes';
+        localStorage.removeItem(preference + ':own-ga');
+      } catch { /* Session only */ }
+      const shared = keys.some(key => key.startsWith('_ga_') && key !== stream);
+      for (const key of keys) {
+        if (key !== stream && !key.startsWith('zaky_ga') && !(key === '_ga' && ownsGa && !shared)) continue;
+        for (const path of [base, '/']) {
+          const remove = key + '=;Max-Age=0;Path=' + path;
+          document.cookie = remove;
+          document.cookie = remove + ';Domain=' + location.hostname;
+        }
       }
+      ownsGa = false;
     }
   }
   shadow.querySelector<HTMLButtonElement>('#yes')!.onclick = () => choose('yes');
