@@ -1,4 +1,5 @@
 import './theme';
+import {track} from './analytics';
 
 const filters = document.querySelector<HTMLElement>('.filters')!;
 const buttons = filters.querySelectorAll('button');
@@ -38,7 +39,13 @@ function fetchFrame(n:number) {
   }
   return cache.get(url)!;
 }
-function rotate(n:number) {
+let lastRotation = -Infinity;
+function rotate(n:number, method?: string) {
+  if (method && angle !== ((Math.round(n) % frames) + frames) % frames) {
+    const now = performance.now();
+    if (now - lastRotation > 1200) track('preview_3d', models[model][0], method);
+    lastRotation = now;
+  }
   angle = ((Math.round(n) % frames) + frames) % frames;
   const current = fetchFrame(angle);
   if (current.naturalWidth) image.src = current.src;
@@ -53,6 +60,8 @@ function change(step:number) {
   model = (model + step + models.length) % models.length;
   document.getElementById('caption')!.textContent = '0' + (model + 1) + ' / ' + models[model][1];
   stage.setAttribute('aria-label','Rotate ' + models[model][1]);
+  lastRotation = -Infinity;
+  track('preview_3d', models[model][0], 'switch');
   rotate(0);
 }
 document.getElementById('prev')!.onclick = () => change(-1);
@@ -64,14 +73,14 @@ stage.onpointerdown = e => {
   rotate(angle);
 };
 stage.onpointermove = e => {
-  if (drag?.id === e.pointerId) rotate(drag.start + (e.clientX - drag.x) * frames / stage.clientWidth);
+  if (drag?.id === e.pointerId) rotate(drag.start + (e.clientX - drag.x) * frames / stage.clientWidth, 'drag');
 };
 stage.onlostpointercapture = e => { if (drag?.id === e.pointerId) drag = undefined; };
-stage.ondblclick = () => rotate(0);
+stage.ondblclick = () => rotate(0, 'reset');
 stage.onkeydown = e => {
   const keys: Record<string, number> = {ArrowLeft:angle-1,ArrowDown:angle-1,ArrowRight:angle+1,ArrowUp:angle+1,Home:0,End:frames-1};
   if (Object.hasOwn(keys,e.key)) {
     e.preventDefault();
-    rotate(keys[e.key]);
+    rotate(keys[e.key], 'keyboard');
   }
 };
