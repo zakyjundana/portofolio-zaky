@@ -1,0 +1,30 @@
+@import './work.css';
+
+.artwork {
+  grid-template-columns: 1fr .703125fr 1fr;
+}
+.artwork img, .pair img {
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+.artwork video {
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+}
+.credit {
+  color: var(--muted);
+  margin-top: 18px;
+  font-size: 14px;
+}
+main section + section {
+  margin-top: 48px;
+  border-top: 1px solid var(--rule);
+}
+@media (max-width: 960px) {
+  .artwork figure:last-child { grid-column: auto; }
+}
+@media (max-width: 680px) {
+  .artwork figure { width: 100%; }
+  .artwork video, .artwork img { max-height: 72svh; }
+  .artwork figure > a:first-child { background: var(--bg); }
+}

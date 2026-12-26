@@ -429,7 +429,8 @@ summary:hover {
   #shift .watch {margin-top: 0}
 }
 @media(max-width: 600px) {
-  header nav {flex-wrap: nowrap; gap: 5px; font-size: clamp(10px, 3.25vw, 14px)}
+  header nav {flex-wrap: nowrap; overflow-x: auto; gap: 14px; font-size: 14px}
+  header nav a {flex-shrink: 0}
   .triptych {display: flex; overflow-x: auto; gap: 14px; scroll-snap-type: x mandatory}
   .triptych figure {flex: 0 0 76%; scroll-snap-align: start}
   .triptych video {scroll-margin-inline: 0}

@@ -67,6 +67,13 @@ const projects = [
     description: 'Cycling documentaries and Shorts for ABIMANA Cycling',
   },
   {
+    name: 'Social Media Kit',
+    type: 'Art direction',
+    img: './social-kit/first-pour-feed.jpg',
+    href: './social.html',
+    description: 'Café campaigns, product promos, social feeds and motion',
+  },
+  {
     name: 'Pods',
     type: 'Art direction',
     img: posters[1],
@@ -260,9 +267,9 @@ function displayCollection(showDecks: boolean) {
   dialog.showModal();
   dialog.scrollTop = 0;
 }
-if (location.hash === '#decks') displayCollection(true);
+if (['#decks', '#posters'].includes(location.hash)) displayCollection(location.hash === '#decks');
 dialog.addEventListener('close', () => {
-  if (location.hash === '#decks') {
+  if (['#decks', '#posters'].includes(location.hash)) {
     history.replaceState(null, '', '#work');
     document.getElementById('work')?.scrollIntoView();
   }
