@@ -28,3 +28,14 @@ main section + section {
   .artwork video, .artwork img { max-height: 72svh; }
   .artwork figure > a:first-child { background: var(--bg); }
 }
+
+.feeds { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.feeds img { aspect-ratio: 4 / 5; object-fit: contain; }
+.feeds figure:last-child { grid-column: auto; }
+.feeds a[href$=".mp4"] { cursor: pointer; }
+.collection { margin-top: 36px; row-gap: 36px; }
+@media (min-width: 1050px) {
+  .collection { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+dialog video { max-height: 80svh; object-fit: contain; }
+dialog:has(video:not([hidden])) { width: min(94vw,64svh); }

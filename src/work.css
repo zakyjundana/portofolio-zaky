@@ -435,3 +435,4 @@ summary:hover {
   .triptych figure {flex: 0 0 76%; scroll-snap-align: start}
   .triptych video {scroll-margin-inline: 0}
 }
+dialog [hidden] { display: none; }

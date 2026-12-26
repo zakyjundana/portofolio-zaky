@@ -69,7 +69,7 @@ const projects = [
   {
     name: 'Social Media Kit',
     type: 'Art direction',
-    img: './social-kit/first-pour-feed.jpg',
+    img: './social-kit/feeds/kopi-sore.jpg',
     href: './social.html',
     description: 'Café campaigns, product promos, social feeds and motion',
   },
