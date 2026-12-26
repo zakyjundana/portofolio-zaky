@@ -16,6 +16,13 @@ setInterval(tick, 10000);
 const posters = Array.from({ length: 6 }, (_, i) => './visual_kv_poster_pod' + (i + 1) + '.jpg');
 const projects = [
   {
+    name: 'ARAS QURAN',
+    type: 'Branding',
+    img: './aras/sign.webp',
+    href: './aras.html',
+    description: 'An identity for online Quran classes, from a speech bubble to a learning kit',
+  },
+  {
     name: 'Make Your Bike Alive',
     type: 'Motion',
     img: 'bike',
