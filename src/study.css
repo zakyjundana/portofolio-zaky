@@ -1,0 +1,65 @@
+@import './base.css';
+
+body { max-width: 1760px; margin: auto; padding: 0 var(--gutter); }
+header, footer, .next, figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+header, footer { min-height: 80px; }
+header { border-bottom: 1px solid var(--rule); }
+header a, footer a { padding-block: 12px; font-weight: 550; }
+.theme { margin-left: auto; font-size: 24px; }
+a:hover { color: var(--accent); }
+main { margin: clamp(40px,5vw,96px) 0; }
+.intro, .note {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 4vw;
+  align-items: end;
+  margin-bottom: clamp(26px,3vw,52px);
+}
+small, figcaption {
+  font: var(--mono);
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+small { color: var(--accent); }
+h1 { font-size: clamp(68px,10vw,172px); margin: .16em 0 0 -.02em; }
+h2 { font-size: clamp(40px,5vw,86px); }
+p {
+  font-size: clamp(18px,1.65vw,29px);
+  line-height: 1.36;
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+p a { display: inline-block; color: var(--accent); padding-top: .65em; font-size: .85em; }
+figure { margin: 0; }
+img, video { display: block; width: 100%; height: auto; }
+figcaption { margin-top: .8rem; color: var(--muted); }
+figcaption b { color: var(--fg); font-weight: 400; }
+.note { margin-top: clamp(50px,7vw,115px); align-items: start; }
+.note p, .credit { color: var(--muted); }
+.row, .trio { display: grid; gap: 1.4vw; align-items: start; }
+.row { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.trio { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.row img { height: 100%; object-fit: cover; }
+.wide { grid-template-columns: 1.62fr 1fr; }
+.wide img { min-height: 0; height: 100%; aspect-ratio: auto; }
+.wide { grid-template-rows: min(35vw,610px); }
+.credit { font-size: 16px; margin-top: 2.5rem; max-width: 78ch; }
+.next { border-block: 1px solid var(--rule); padding: 2rem 0; }
+.next strong { font: 400 clamp(26px,4vw,64px)/1.25 Anton,sans-serif; text-transform: uppercase; }
+@media (max-width: 740px) {
+  header, footer { font-size: 14px; min-height: 66px; gap: .5rem; }
+  .intro,.note { grid-template-columns: 1fr; gap: 18px; }
+  h1 { font-size: 17vw; }
+  .row { gap: 8px; }
+  .wide { grid-template-columns: 1fr; grid-template-rows: auto auto; }
+  .wide img { height: auto; aspect-ratio: auto; }
+  .wide img:last-child { aspect-ratio: 2/1; }
+  .trio { gap: 5px; }
+  figcaption { font-size: 10px; gap: .5rem; }
+  .next { padding-block: 1.5rem; }
+}

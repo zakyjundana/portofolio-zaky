@@ -13,6 +13,9 @@ export default defineConfig({
       input: {
         main: './index.html',
         aras: './aras.html',
+        forma: './forma.html',
+        silver: './silver.html',
+        sela: './sela.html',
         preview: './preview.html',
         presentation: './presentation.html',
         work: './work.html',

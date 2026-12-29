@@ -16,6 +16,60 @@ setInterval(tick, 10000);
 const posters = Array.from({ length: 6 }, (_, i) => './visual_kv_poster_pod' + (i + 1) + '.jpg');
 const projects = [
   {
+    name: 'Element Bike',
+    type: 'Product',
+    img: 'element',
+    pos: '64%',
+    href: './preview.html?project=element',
+    description: 'Frame geometry and graphics for Element Bike Indonesia',
+  },
+  {
+    name: 'Silver Study',
+    type: '3D',
+    also: 'Motion',
+    img: './studies/silver.jpg',
+    href: './silver.html',
+    description: 'A fixed-gear bicycle, taken apart in 12 seconds',
+  },
+  {
+    name: '#BarengCitilink',
+    type: 'Art direction',
+    img: './slides/citilink/3.webp',
+    href: './preview.html?project=citilink&page=3',
+    description: 'Agency Pitch Work · Digital campaign with Colibri Communications',
+  },
+  {
+    name: 'FORMA',
+    type: '3D',
+    also: 'Product',
+    img: './studies/laras.webp',
+    href: './forma.html',
+    description: 'The Last Light · Four furniture studies in Blender',
+  },
+  {
+    name: 'RotFest 2023',
+    type: 'Art direction',
+    img: './slides/rotfest/2.webp',
+    href: './preview.html?project=rotfest&page=2',
+    description: 'Agency Pitch Work · From a teaser van to a tropical stage',
+  },
+  {
+    name: 'Sela',
+    type: 'Branding',
+    also: 'Art direction',
+    img: './studies/sela.webp',
+    href: './sela.html',
+    description: 'Skincare identity, packaging concept and social art direction',
+  },
+  {
+    name: 'Daon Universe',
+    type: 'Motion',
+    also: '3D',
+    img: 'crew',
+    href: './work.html#characters',
+    description: 'Original characters, from 2D sketches to animated office comedy',
+  },
+  {
     name: 'ARAS QURAN',
     type: 'Branding',
     img: './aras/sign.webp',
@@ -25,20 +79,15 @@ const projects = [
   {
     name: 'Make Your Bike Alive',
     type: 'Motion',
+    also: '3D',
     img: 'bike',
     href: './work.html#bike',
     description: 'Three bicycles, from frame geometry to a moving freehub',
   },
   {
-    name: 'Daon',
-    type: 'Motion',
-    img: 'crew',
-    href: './work.html#characters',
-    description: 'Character design and animated office stories',
-  },
-  {
     name: 'FLUX 01 + 02',
     type: 'Product',
+    also: '3D',
     img: './store/complete.webp',
     href: './work.html#flux',
     description: '60 Blender icons for finance and AI',
@@ -60,11 +109,11 @@ const projects = [
   {
     name: 'SHIFT 01',
     type: 'Art direction',
+    also: 'Motion',
     img: './store/shift.webp',
     href: './work.html#shift',
     description: 'Streetwear mockups and a vertical product film',
   },
-
   {
     name: '10 Races',
     type: 'Motion',
@@ -76,6 +125,7 @@ const projects = [
   {
     name: 'Social Media Kit',
     type: 'Art direction',
+    also: 'Branding',
     img: './social-kit/feeds/kopi-sore.jpg',
     href: './social.html',
     description: 'Café campaigns, product promos, social feeds and motion',
@@ -110,14 +160,6 @@ const projects = [
     description: 'AI-generated horror concept for YouTube',
   },
   {
-    name: 'Element Bike',
-    type: 'Product',
-    img: 'element',
-    pos: '64%',
-    href: './preview.html?project=element',
-    description: 'Bicycle frame geometry and artwork · 12 slides',
-  },
-  {
     name: 'Web & apps',
     type: 'Product',
     img: '',
@@ -129,7 +171,7 @@ const projects = [
     type: 'Art direction',
     img: '',
     href: '#decks',
-    description: 'Selected slides from seven pitches, including Citilink and Citilink × OPPO',
+    description: 'Agency Pitch Work · Seven presentations, including Citilink × OPPO',
   },
 ];
 type Project = (typeof projects)[number];
@@ -146,7 +188,8 @@ function artwork(p: Project, featured = false) {
 }
 
 const fan = document.querySelector<HTMLElement>('.fan')!;
-const featured = projects.filter((p) => p.img && !['cycling', 'fieldnote', './store/shift.webp'].includes(p.img));
+// The opening sequence follows the seven case studies in presentation mode.
+const featured = projects.slice(0, 7);
 const pad = (n: number) => String(n).padStart(2, '0');
 const cards = featured.map((p) => {
   const card = document.createElement('a');
@@ -210,12 +253,14 @@ window.addEventListener('pointerup', (e) => {
 
 const gallery = document.querySelector<HTMLElement>('.projects')!;
 const filters = document.querySelector<HTMLElement>('.filters')!;
-const buttons = ['All', ...new Set(projects.map((p) => p.type))].map((type) => {
+const buttons = ['All', '3D', 'Product', 'Art direction', 'Branding', 'Motion'].map((type) => {
   const button = document.createElement('button');
   button.textContent = type;
+  button.setAttribute('aria-controls', 'work-grid');
   button.onclick = () => {
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-    const visible = projects.filter((p) => type === 'All' || p.type === type);
+    const visible = projects.filter((p) => type === 'All' || p.type === type || p.also === type);
+    document.querySelector('.result-count')!.textContent = visible.length + ' entries';
     gallery.classList.toggle('odd', visible.filter((p) => p.img).length % 2 === 1);
     gallery.innerHTML = visible
       .map(
@@ -255,7 +300,7 @@ document.addEventListener('click', (event) => {
 });
 function displayCollection(showDecks: boolean) {
   dialog.classList.toggle('decks', showDecks);
-  dialog.querySelector('h2')!.textContent = showDecks ? 'Pitch highlights' : 'Pods';
+  dialog.querySelector('h2')!.textContent = showDecks ? 'Agency Pitch Work' : 'Pods';
   dialog.querySelector('.contents')!.innerHTML = showDecks
     ? Object.entries(slides)
         .filter(([, doc]) => 'pitch' in doc)

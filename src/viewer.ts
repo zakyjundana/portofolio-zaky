@@ -5,18 +5,22 @@ type Slide = {
   title: string;
   detail: string;
   images?: string[];
-  film?: 'roubaix' | 'daon' | 'reel';
+  film?: 'silver' | 'roubaix' | 'daon' | 'reel';
 };
 function project(key: keyof typeof docs, page: number, detail: string): Slide {
   return { title: docs[key].title, detail, images: [`./slides/${key}/${page}.webp`] };
 }
 const work: Slide[] = [
   project('element', 2, 'Frame geometry and graphics for Element Bike.'),
-  project('citilink', 3, 'Key visual for the #BarengCitilink holiday campaign.'),
+  { title: 'Silver Study', detail: 'Independent 3D study of a fixed-gear bicycle · 00:12', film: 'silver' },
+  project('citilink', 3, 'Agency Pitch Work · #BarengCitilink with Colibri Communications.'),
+  { title: 'FORMA', detail: 'The Last Light · Furniture, lighting and material studies in Blender.', images: ['./studies/laras.webp'] },
+  project('rotfest', 7, 'Agency Pitch Work · A tropical stage concept for RotFest 2023.'),
+  { title: 'Sela', detail: 'Independent skincare identity and packaging concept · AI-assisted imagery.', images: ['./studies/sela.webp', './studies/serum.webp'] },
+  { title: 'Daon Universe', detail: 'An original character poses for a photograph.', film: 'daon' },
   project('oppo', 3, 'Aircraft livery concept featuring artwork by Ronald Apriyan.'),
   project('semar', 6, 'A proposed social feed for the Beauty of Paris jewelry collection.'),
   project('giv', 7, 'Social content for Giv White and Giv Perfumed.'),
-  project('rotfest', 7, 'A tropical stage concept for RotFest 2023.'),
   project('rayspeed', 3, 'Digital campaign concept for international delivery.'),
   project('trashie', 2, 'The Take Back Bag in a product presentation for Trashie.'),
   project('gas', 13, 'Brand identity applied to stationery.'),
@@ -37,7 +41,6 @@ const work: Slide[] = [
     images: ['03', '04', '05', '06'].map((n) => './work/' + n + '.jpg'),
   },
   { title: 'Paris–Roubaix', detail: 'A short edit about Mathew Hayman’s return to racing.', film: 'roubaix' },
-  { title: 'Daon', detail: 'A 3D character poses for a photograph.', film: 'daon' },
   { title: 'Web & apps', detail: 'Selected digital products.' },
 ];
 const reel: Slide[] = [{ title: 'Portfolio reel', detail: 'Zaky Jundana', film: 'reel' }];
@@ -121,10 +124,11 @@ function render(n: number) {
     movie.playsInline = true;
     movie.preload = 'metadata';
     movie.setAttribute('aria-label', slide.title);
-    movie.poster = './work/' + slide.film + '.jpg';
-    movie.src = './work/' + slide.film + '.mp4';
+    const folder = slide.film === 'silver' ? './studies/' : './work/';
+    movie.poster = folder + slide.film + '.jpg';
+    movie.src = folder + slide.film + '.mp4';
     if (slide.film !== 'daon')
-      movie.innerHTML = `<track kind="captions" srclang="en" label="English" src="./work/${slide.film}.vtt">`;
+      movie.innerHTML = `<track kind="captions" srclang="en" label="English" src="${folder}${slide.film}.vtt">`;
     if (slide.film === 'reel') {
       movie.onerror = () => {
         const fallback = document.createElement('a');

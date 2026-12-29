@@ -820,3 +820,25 @@ dialog::backdrop {
     gap: 6px;
   }
 }
+
+.filters .result-count {
+  order: 1;
+  margin-left: auto;
+  color: var(--muted);
+  font: var(--mono);
+}
+.frame img[src$='/sela.webp'] {
+  object-fit: contain;
+  background: #e5e8d9;
+}
+@media (max-width: 740px) {
+  .filters { justify-content: flex-start; gap: 0 18px; }
+  .filters .result-count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .filters button { font-size: 14px; }
+}
+@media (max-width: 410px) {
+  .filters { column-gap: 3.2vw; }
+  .filters button { font-size: 3.45vw; }
+  .mast nav { gap: 4px; }
+  .watch-reel { padding-inline: 8px; }
+}
